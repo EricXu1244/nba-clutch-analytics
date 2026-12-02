@@ -1,8 +1,5 @@
 cat >> .gitignore <<'EOF'
 
-# Raw NBA datasets
-data/raw/
-
 # Python temporary files
 __pycache__/
 *.pyc
