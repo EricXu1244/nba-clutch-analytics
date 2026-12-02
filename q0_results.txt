@@ -1,0 +1,536 @@
+26/11/16 07:01:03 WARN Utils: Your hostname, AshenOnes-MacBook-Pro.local resolves to a loopback address: 127.0.0.1; using 192.0.0.2 instead (on interface en0)
+26/11/16 07:01:03 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/16 07:01:04 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 0) / 1][Stage 0:>                                                          (0 + 1) / 1]                                                                                26/11/16 07:01:11 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+
+===== nbastatsv3: 18,277,992 rows =====
+root
+ |-- actionNumber: long (nullable = true)
+ |-- clock: string (nullable = true)
+ |-- period: long (nullable = true)
+ |-- teamId: long (nullable = true)
+ |-- teamTricode: string (nullable = true)
+ |-- personId: long (nullable = true)
+ |-- playerName: string (nullable = true)
+ |-- playerNameI: string (nullable = true)
+ |-- xLegacy: long (nullable = true)
+ |-- yLegacy: long (nullable = true)
+ |-- shotDistance: long (nullable = true)
+ |-- shotResult: string (nullable = true)
+ |-- isFieldGoal: long (nullable = true)
+ |-- scoreHome: double (nullable = true)
+ |-- scoreAway: double (nullable = true)
+ |-- pointsTotal: long (nullable = true)
+ |-- location: string (nullable = true)
+ |-- description: string (nullable = true)
+ |-- actionType: string (nullable = true)
+ |-- subType: string (nullable = true)
+ |-- videoAvailable: long (nullable = true)
+ |-- actionId: long (nullable = true)
+ |-- gameId: long (nullable = true)
+ |-- _season: long (nullable = true)
+ |-- _season_type: string (nullable = true)
+ |-- shotValue: long (nullable = true)
+
+-RECORD 0------------------------------------------------------
+ actionNumber   | 1                                            
+ clock          | PT12M00.00S                                  
+ period         | 1                                            
+ teamId         | 0                                            
+ teamTricode    | NULL                                         
+ personId       | 0                                            
+ playerName     | NULL                                         
+ playerNameI    | NULL                                         
+ xLegacy        | 0                                            
+ yLegacy        | 0                                            
+ shotDistance   | 0                                            
+ shotResult     | NULL                                         
+ isFieldGoal    | 0                                            
+ scoreHome      | 0.0                                          
+ scoreAway      | 0.0                                          
+ pointsTotal    | 0                                            
+ location       | NULL                                         
+ description    | Start of 1st Period (11:15 PM EST)           
+ actionType     | period                                       
+ subType        | start                                        
+ videoAvailable | 0                                            
+ actionId       | 1                                            
+ gameId         | 29600001                                     
+ _season        | 1996                                         
+ _season_type   | rg                                           
+ shotValue      | NULL                                         
+-RECORD 1------------------------------------------------------
+ actionNumber   | 2                                            
+ clock          | PT12M00.00S                                  
+ period         | 1                                            
+ teamId         | 1610612738                                   
+ teamTricode    | BOS                                          
+ personId       | 442                                          
+ playerName     | Ellison                                      
+ playerNameI    | P. Ellison                                   
+ xLegacy        | 0                                            
+ yLegacy        | 0                                            
+ shotDistance   | 0                                            
+ shotResult     | NULL                                         
+ isFieldGoal    | 0                                            
+ scoreHome      | 0.0                                          
+ scoreAway      | 0.0                                          
+ pointsTotal    | 0                                            
+ location       | h                                            
+ description    | Jump Ball Ellison vs. Longley: Tip to Harper 
+ actionType     | Jump Ball                                    
+ subType        | NULL                                         
+ videoAvailable | 0                                            
+ actionId       | 2                                            
+ gameId         | 29600001                                     
+ _season        | 1996                                         
+ _season_type   | rg                                           
+ shotValue      | NULL                                         
+-RECORD 2------------------------------------------------------
+ actionNumber   | 4                                            
+ clock          | PT11M39.00S                                  
+ period         | 1                                            
+ teamId         | 1610612741                                   
+ teamTricode    | CHI                                          
+ personId       | 23                                           
+ playerName     | Rodman                                       
+ playerNameI    | D. Rodman                                    
+ xLegacy        | 0                                            
+ yLegacy        | 0                                            
+ shotDistance   | 0                                            
+ shotResult     | Made                                         
+ isFieldGoal    | 1                                            
+ scoreHome      | 0.0                                          
+ scoreAway      | 2.0                                          
+ pointsTotal    | 2                                            
+ location       | v                                            
+ description    | Rodman  Layup (2 PTS) (Longley 1 AST)        
+ actionType     | Made Shot                                    
+ subType        | Layup Shot                                   
+ videoAvailable | 0                                            
+ actionId       | 3                                            
+ gameId         | 29600001                                     
+ _season        | 1996                                         
+ _season_type   | rg                                           
+ shotValue      | NULL                                         
+only showing top 3 rows
+
+
+===== pbpstats: 12,438,147 rows =====
+root
+ |-- ENDTIME: string (nullable = true)
+ |-- EVENTS: string (nullable = true)
+ |-- FG2A: long (nullable = true)
+ |-- FG2M: long (nullable = true)
+ |-- FG3A: long (nullable = true)
+ |-- FG3M: long (nullable = true)
+ |-- GAMEDATE: string (nullable = true)
+ |-- GAMEID: long (nullable = true)
+ |-- NONSHOOTINGFOULSTHATRESULTEDINFTS: long (nullable = true)
+ |-- OFFENSIVEREBOUNDS: long (nullable = true)
+ |-- OPPONENT: string (nullable = true)
+ |-- PERIOD: long (nullable = true)
+ |-- SHOOTINGFOULSDRAWN: long (nullable = true)
+ |-- STARTSCOREDIFFERENTIAL: long (nullable = true)
+ |-- STARTTIME: string (nullable = true)
+ |-- STARTTYPE: string (nullable = true)
+ |-- TURNOVERS: long (nullable = true)
+ |-- DESCRIPTION: string (nullable = true)
+ |-- URL: string (nullable = true)
+ |-- _season: long (nullable = true)
+ |-- _season_type: string (nullable = true)
+
+-RECORD 0-------------------------------------------------------------------------------
+ ENDTIME                           | 00:07                                              
+ EVENTS                            | MISS Knight 21' Jump Shot\nMacCulloch REBOUND (... 
+ FG2A                              | 1                                                  
+ FG2M                              | 0                                                  
+ FG3A                              | 0                                                  
+ FG3M                              | 0                                                  
+ GAMEDATE                          | 2000-10-31                                         
+ GAMEID                            | 20000001                                           
+ NONSHOOTINGFOULSTHATRESULTEDINFTS | 0                                                  
+ OFFENSIVEREBOUNDS                 | 0                                                  
+ OPPONENT                          | PHI                                                
+ PERIOD                            | 4                                                  
+ SHOOTINGFOULSDRAWN                | 0                                                  
+ STARTSCOREDIFFERENTIAL            | -29                                                
+ STARTTIME                         | 00:29                                              
+ STARTTYPE                         | Off Short Mid-Range Make                           
+ TURNOVERS                         | 0                                                  
+ DESCRIPTION                       | MISS Knight 21' Jump Shot                          
+ URL                               | NULL                                               
+ _season                           | 2000                                               
+ _season_type                      | rg                                                 
+-RECORD 1-------------------------------------------------------------------------------
+ ENDTIME                           | 00:07                                              
+ EVENTS                            | MISS Knight 21' Jump Shot\nMacCulloch REBOUND (... 
+ FG2A                              | 1                                                  
+ FG2M                              | 0                                                  
+ FG3A                              | 0                                                  
+ FG3M                              | 0                                                  
+ GAMEDATE                          | 2000-10-31                                         
+ GAMEID                            | 20000001                                           
+ NONSHOOTINGFOULSTHATRESULTEDINFTS | 0                                                  
+ OFFENSIVEREBOUNDS                 | 0                                                  
+ OPPONENT                          | PHI                                                
+ PERIOD                            | 4                                                  
+ SHOOTINGFOULSDRAWN                | 0                                                  
+ STARTSCOREDIFFERENTIAL            | -29                                                
+ STARTTIME                         | 00:29                                              
+ STARTTYPE                         | Off Short Mid-Range Make                           
+ TURNOVERS                         | 0                                                  
+ DESCRIPTION                       | MacCulloch REBOUND (Off:0 Def:2)                   
+ URL                               | NULL                                               
+ _season                           | 2000                                               
+ _season_type                      | rg                                                 
+-RECORD 2-------------------------------------------------------------------------------
+ ENDTIME                           | 00:43                                              
+ EVENTS                            | MISS Rice 16' Jump Shot\nKnight REBOUND (Off:1 ... 
+ FG2A                              | 1                                                  
+ FG2M                              | 0                                                  
+ FG3A                              | 1                                                  
+ FG3M                              | 1                                                  
+ GAMEDATE                          | 2000-10-31                                         
+ GAMEID                            | 20000001                                           
+ NONSHOOTINGFOULSTHATRESULTEDINFTS | 0                                                  
+ OFFENSIVEREBOUNDS                 | 1                                                  
+ OPPONENT                          | PHI                                                
+ PERIOD                            | 4                                                  
+ SHOOTINGFOULSDRAWN                | 0                                                  
+ STARTSCOREDIFFERENTIAL            | -30                                                
+ STARTTIME                         | 01:01                                              
+ STARTTYPE                         | Off FT Make                                        
+ TURNOVERS                         | 0                                                  
+ DESCRIPTION                       | MISS Rice 16' Jump Shot                            
+ URL                               | NULL                                               
+ _season                           | 2000                                               
+ _season_type                      | rg                                                 
+only showing top 3 rows
+
+
+===== shotdetail: 6,328,071 rows =====
+root
+ |-- GRID_TYPE: string (nullable = true)
+ |-- GAME_ID: long (nullable = true)
+ |-- GAME_EVENT_ID: long (nullable = true)
+ |-- PLAYER_ID: long (nullable = true)
+ |-- PLAYER_NAME: string (nullable = true)
+ |-- TEAM_ID: long (nullable = true)
+ |-- TEAM_NAME: string (nullable = true)
+ |-- PERIOD: long (nullable = true)
+ |-- MINUTES_REMAINING: long (nullable = true)
+ |-- SECONDS_REMAINING: long (nullable = true)
+ |-- EVENT_TYPE: string (nullable = true)
+ |-- ACTION_TYPE: string (nullable = true)
+ |-- SHOT_TYPE: string (nullable = true)
+ |-- SHOT_ZONE_BASIC: string (nullable = true)
+ |-- SHOT_ZONE_AREA: string (nullable = true)
+ |-- SHOT_ZONE_RANGE: string (nullable = true)
+ |-- SHOT_DISTANCE: long (nullable = true)
+ |-- LOC_X: long (nullable = true)
+ |-- LOC_Y: long (nullable = true)
+ |-- SHOT_ATTEMPTED_FLAG: long (nullable = true)
+ |-- SHOT_MADE_FLAG: long (nullable = true)
+ |-- GAME_DATE: long (nullable = true)
+ |-- HTM: string (nullable = true)
+ |-- VTM: string (nullable = true)
+ |-- _season: long (nullable = true)
+ |-- _season_type: string (nullable = true)
+
+-RECORD 0---------------------------------
+ GRID_TYPE           | Shot Chart Detail  
+ GAME_ID             | 29600005           
+ GAME_EVENT_ID       | 7                  
+ PLAYER_ID           | 120                
+ PLAYER_NAME         | Steven Smith       
+ TEAM_ID             | 1610612737         
+ TEAM_NAME           | Atlanta Hawks      
+ PERIOD              | 1                  
+ MINUTES_REMAINING   | 11                 
+ SECONDS_REMAINING   | 8                  
+ EVENT_TYPE          | Made Shot          
+ ACTION_TYPE         | Driving Layup Shot 
+ SHOT_TYPE           | 2PT Field Goal     
+ SHOT_ZONE_BASIC     | Restricted Area    
+ SHOT_ZONE_AREA      | Center(C)          
+ SHOT_ZONE_RANGE     | Less Than 8 ft.    
+ SHOT_DISTANCE       | 0                  
+ LOC_X               | 0                  
+ LOC_Y               | 0                  
+ SHOT_ATTEMPTED_FLAG | 1                  
+ SHOT_MADE_FLAG      | 1                  
+ GAME_DATE           | 19961101           
+ HTM                 | MIA                
+ VTM                 | ATL                
+ _season             | 1996               
+ _season_type        | rg                 
+-RECORD 1---------------------------------
+ GRID_TYPE           | Shot Chart Detail  
+ GAME_ID             | 29600005           
+ GAME_EVENT_ID       | 9                  
+ PLAYER_ID           | 120                
+ PLAYER_NAME         | Steven Smith       
+ TEAM_ID             | 1610612737         
+ TEAM_NAME           | Atlanta Hawks      
+ PERIOD              | 1                  
+ MINUTES_REMAINING   | 10                 
+ SECONDS_REMAINING   | 32                 
+ EVENT_TYPE          | Missed Shot        
+ ACTION_TYPE         | Jump Shot          
+ SHOT_TYPE           | 2PT Field Goal     
+ SHOT_ZONE_BASIC     | Mid-Range          
+ SHOT_ZONE_AREA      | Right Side(R)      
+ SHOT_ZONE_RANGE     | 16-24 ft.          
+ SHOT_DISTANCE       | 16                 
+ LOC_X               | 153                
+ LOC_Y               | 71                 
+ SHOT_ATTEMPTED_FLAG | 1                  
+ SHOT_MADE_FLAG      | 0                  
+ GAME_DATE           | 19961101           
+ HTM                 | MIA                
+ VTM                 | ATL                
+ _season             | 1996               
+ _season_type        | rg                 
+-RECORD 2---------------------------------
+ GRID_TYPE           | Shot Chart Detail  
+ GAME_ID             | 29600005           
+ GAME_EVENT_ID       | 17                 
+ PLAYER_ID           | 363                
+ PLAYER_NAME         | Christian Laettner 
+ TEAM_ID             | 1610612737         
+ TEAM_NAME           | Atlanta Hawks      
+ PERIOD              | 1                  
+ MINUTES_REMAINING   | 9                  
+ SECONDS_REMAINING   | 38                 
+ EVENT_TYPE          | Made Shot          
+ ACTION_TYPE         | Jump Shot          
+ SHOT_TYPE           | 2PT Field Goal     
+ SHOT_ZONE_BASIC     | Mid-Range          
+ SHOT_ZONE_AREA      | Left Side(L)       
+ SHOT_ZONE_RANGE     | 8-16 ft.           
+ SHOT_DISTANCE       | 10                 
+ LOC_X               | -103               
+ LOC_Y               | 26                 
+ SHOT_ATTEMPTED_FLAG | 1                  
+ SHOT_MADE_FLAG      | 1                  
+ GAME_DATE           | 19961101           
+ HTM                 | MIA                
+ VTM                 | ATL                
+ _season             | 1996               
+ _season_type        | rg                 
+only showing top 3 rows
+
+
+===== matchups: 2,143,437 rows =====
+root
+ |-- game_id: long (nullable = true)
+ |-- away_team_id: long (nullable = true)
+ |-- home_team_id: long (nullable = true)
+ |-- team_id: long (nullable = true)
+ |-- team_name: string (nullable = true)
+ |-- team_city: string (nullable = true)
+ |-- team_tricode: string (nullable = true)
+ |-- team_slug: string (nullable = true)
+ |-- person_id: long (nullable = true)
+ |-- first_name: string (nullable = true)
+ |-- family_name: string (nullable = true)
+ |-- name_i: string (nullable = true)
+ |-- player_slug: string (nullable = true)
+ |-- position: string (nullable = true)
+ |-- comment: double (nullable = true)
+ |-- jersey_num: double (nullable = true)
+ |-- matchups_person_id: long (nullable = true)
+ |-- matchups_first_name: string (nullable = true)
+ |-- matchups_family_name: string (nullable = true)
+ |-- matchups_name_i: string (nullable = true)
+ |-- matchups_player_slug: string (nullable = true)
+ |-- matchups_jersey_num: double (nullable = true)
+ |-- matchup_minutes: string (nullable = true)
+ |-- matchup_minutes_sort: double (nullable = true)
+ |-- partial_possessions: double (nullable = true)
+ |-- percentage_defender_total_time: double (nullable = true)
+ |-- percentage_offensive_total_time: double (nullable = true)
+ |-- percentage_total_time_both_on: double (nullable = true)
+ |-- switches_on: long (nullable = true)
+ |-- player_points: long (nullable = true)
+ |-- team_points: long (nullable = true)
+ |-- matchup_assists: long (nullable = true)
+ |-- matchup_potential_assists: long (nullable = true)
+ |-- matchup_turnovers: long (nullable = true)
+ |-- matchup_blocks: long (nullable = true)
+ |-- matchup_field_goals_made: long (nullable = true)
+ |-- matchup_field_goals_attempted: long (nullable = true)
+ |-- matchup_field_goals_percentage: double (nullable = true)
+ |-- matchup_three_pointers_made: long (nullable = true)
+ |-- matchup_three_pointers_attempted: long (nullable = true)
+ |-- matchup_three_pointers_percentage: double (nullable = true)
+ |-- help_blocks: long (nullable = true)
+ |-- help_field_goals_made: long (nullable = true)
+ |-- help_field_goals_attempted: long (nullable = true)
+ |-- help_field_goals_percentage: long (nullable = true)
+ |-- matchup_free_throws_made: long (nullable = true)
+ |-- matchup_free_throws_attempted: long (nullable = true)
+ |-- shooting_fouls: long (nullable = true)
+ |-- _season: long (nullable = true)
+ |-- _season_type: string (nullable = true)
+
+-RECORD 0-----------------------------------------
+ game_id                           | 21700001     
+ away_team_id                      | 1610612738   
+ home_team_id                      | 1610612739   
+ team_id                           | 1610612739   
+ team_name                         | Cavaliers    
+ team_city                         | Cleveland    
+ team_tricode                      | CLE          
+ team_slug                         | cavaliers    
+ person_id                         | 2544         
+ first_name                        | LeBron       
+ family_name                       | James        
+ name_i                            | L. James     
+ player_slug                       | lebron-james 
+ position                          | F            
+ comment                           | NULL         
+ jersey_num                        | 23.0         
+ matchups_person_id                | 203382       
+ matchups_first_name               | Aron         
+ matchups_family_name              | Baynes       
+ matchups_name_i                   | A. Baynes    
+ matchups_player_slug              | aron-baynes  
+ matchups_jersey_num               | 46.0         
+ matchup_minutes                   | 0:36         
+ matchup_minutes_sort              | 35.7         
+ partial_possessions               | 2.8          
+ percentage_defender_total_time    | 0.081        
+ percentage_offensive_total_time   | 0.037        
+ percentage_total_time_both_on     | 0.113        
+ switches_on                       | 0            
+ player_points                     | 2            
+ team_points                       | 6            
+ matchup_assists                   | 1            
+ matchup_potential_assists         | 0            
+ matchup_turnovers                 | 0            
+ matchup_blocks                    | 0            
+ matchup_field_goals_made          | 1            
+ matchup_field_goals_attempted     | 2            
+ matchup_field_goals_percentage    | 0.5          
+ matchup_three_pointers_made       | 0            
+ matchup_three_pointers_attempted  | 0            
+ matchup_three_pointers_percentage | 0.0          
+ help_blocks                       | 0            
+ help_field_goals_made             | 0            
+ help_field_goals_attempted        | 0            
+ help_field_goals_percentage       | 0            
+ matchup_free_throws_made          | 0            
+ matchup_free_throws_attempted     | 0            
+ shooting_fouls                    | 1            
+ _season                           | 2017         
+ _season_type                      | rg           
+-RECORD 1-----------------------------------------
+ game_id                           | 21700001     
+ away_team_id                      | 1610612738   
+ home_team_id                      | 1610612739   
+ team_id                           | 1610612739   
+ team_name                         | Cavaliers    
+ team_city                         | Cleveland    
+ team_tricode                      | CLE          
+ team_slug                         | cavaliers    
+ person_id                         | 2544         
+ first_name                        | LeBron       
+ family_name                       | James        
+ name_i                            | L. James     
+ player_slug                       | lebron-james 
+ position                          | F            
+ comment                           | NULL         
+ jersey_num                        | 23.0         
+ matchups_person_id                | 1627759      
+ matchups_first_name               | Jaylen       
+ matchups_family_name              | Brown        
+ matchups_name_i                   | J. Brown     
+ matchups_player_slug              | jaylen-brown 
+ matchups_jersey_num               | 7.0          
+ matchup_minutes                   | 9:27         
+ matchup_minutes_sort              | 566.6        
+ partial_possessions               | 45.3         
+ percentage_defender_total_time    | 0.612        
+ percentage_offensive_total_time   | 0.593        
+ percentage_total_time_both_on     | 0.639        
+ switches_on                       | 0            
+ player_points                     | 13           
+ team_points                       | 29           
+ matchup_assists                   | 3            
+ matchup_potential_assists         | 0            
+ matchup_turnovers                 | 2            
+ matchup_blocks                    | 0            
+ matchup_field_goals_made          | 6            
+ matchup_field_goals_attempted     | 9            
+ matchup_field_goals_percentage    | 0.667        
+ matchup_three_pointers_made       | 1            
+ matchup_three_pointers_attempted  | 3            
+ matchup_three_pointers_percentage | 0.333        
+ help_blocks                       | 0            
+ help_field_goals_made             | 0            
+ help_field_goals_attempted        | 0            
+ help_field_goals_percentage       | 0            
+ matchup_free_throws_made          | 0            
+ matchup_free_throws_attempted     | 0            
+ shooting_fouls                    | 0            
+ _season                           | 2017         
+ _season_type                      | rg           
+-RECORD 2-----------------------------------------
+ game_id                           | 21700001     
+ away_team_id                      | 1610612738   
+ home_team_id                      | 1610612739   
+ team_id                           | 1610612739   
+ team_name                         | Cavaliers    
+ team_city                         | Cleveland    
+ team_tricode                      | CLE          
+ team_slug                         | cavaliers    
+ person_id                         | 2544         
+ first_name                        | LeBron       
+ family_name                       | James        
+ name_i                            | L. James     
+ player_slug                       | lebron-james 
+ position                          | F            
+ comment                           | NULL         
+ jersey_num                        | 23.0         
+ matchups_person_id                | 201143       
+ matchups_first_name               | Al           
+ matchups_family_name              | Horford      
+ matchups_name_i                   | A. Horford   
+ matchups_player_slug              | al-horford   
+ matchups_jersey_num               | 42.0         
+ matchup_minutes                   | 1:01         
+ matchup_minutes_sort              | 61.3         
+ partial_possessions               | 4.8          
+ percentage_defender_total_time    | 0.079        
+ percentage_offensive_total_time   | 0.064        
+ percentage_total_time_both_on     | 0.09         
+ switches_on                       | 0            
+ player_points                     | 4            
+ team_points                       | 6            
+ matchup_assists                   | 0            
+ matchup_potential_assists         | 0            
+ matchup_turnovers                 | 1            
+ matchup_blocks                    | 0            
+ matchup_field_goals_made          | 2            
+ matchup_field_goals_attempted     | 4            
+ matchup_field_goals_percentage    | 0.5          
+ matchup_three_pointers_made       | 0            
+ matchup_three_pointers_attempted  | 2            
+ matchup_three_pointers_percentage | 0.0          
+ help_blocks                       | 0            
+ help_field_goals_made             | 0            
+ help_field_goals_attempted        | 0            
+ help_field_goals_percentage       | 0            
+ matchup_free_throws_made          | 0            
+ matchup_free_throws_attempted     | 0            
+ shooting_fouls                    | 0            
+ _season                           | 2017         
+ _season_type                      | rg           
+only showing top 3 rows
+
+
+===== TOTAL ROWS: 39,187,647 (expected 39,187,647) =====

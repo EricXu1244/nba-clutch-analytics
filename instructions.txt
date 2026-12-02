@@ -1,0 +1,71 @@
+Option B: Big-Data Application Build Project  
+
+Deliverable: working application + insights and design-defense report + live demo and presentation 
+
+The Idea 
+
+So far, every lab in this course has handed you a fixed problem against a fixed dataset. This project removes both fixed points. You propose your own application — something that needs to process data at a scale where the decisions from Units 1 and 2 actually matter — and you build it. Then you report on:   
+
+What you discovered from the data? What are the insights the data analysis offered?
+For every major design and implementation decision you made, can you produce evidence that it was the right call, and can you say what would make it stop being the right call as the data grows? 
+Constraints (read these before you propose anything) 
+
+You must use a dataset different than the ones used in class. Your dataset must be large enough that at least one design decision is forced by scale, not by taste. For example, large enough that partition count matters, or large enough that a naive join or aggregation would plausibly spill or show skew. Rough floor: raw data size is at least 10% of your computer memory 
+You should have at least three interesting analytical questions/hypotheses about your dataset 
+Your questions should lead to multi-stage Spark jobs — real shuffle-inducing operations (groupBy, a non-trivial join, a repartition), not just a filter-and-write. 
+Your pipeline must read from and write to a persistent storage layer you designed on purpose — file format, partitioning scheme, compaction strategy — not "I have a CSV and I’m done." 
+You must state, in your proposal, one bottleneck you predict will happen, before you've built anything. You are on record before you have evidence. 
+Timeline 
+
+Phase 1 — Proposal and setup  
+
+Submit a one-page proposal with: 
+
+Partners: Who are your team members (2 people). Include name, section enrolled (412/612- 01 or 02), email address 
+What your system does and who it's for. A real or believable use case — a dashboard, an outlier flag, a recommendation feed, an analytics report, anything with a (possibly imagined) consumer of your output. 
+Data source and scale. Where the data comes from, roughly how big (rows, bytes), and whether it's static or growing. 
+Interesting questions about your data. What are the analytical questions Spark will help you answer (see constraints above). 
+Predicted bottleneck. For at least one of your questions, predict the one place you expect something from Units 1/2 vocabulary to have an effect — skew, a bad join strategy, too few/many partitions, spill, etc — and why you expect it, based on something true about your data (e.g., "zone X dominates volume, so I expect skew in the groupBy"). 
+Work division: For each partner, specify what part they will be working on. This will likely change, but you should have a plan.
+Storage design. File format, partitioning scheme, and the consistency posture (PACELC-style reasoning) your workload implies. 
+By the end of the phase, your raw data must be available and readable in Spark — not yet transformed, just proven reachable. 
+Phase 2 — Build the naive version 
+
+Implement the simplest correct end-to-end pipeline for each of your interesting questions: ingest, transform, analyze, write output. Do not optimize anything yet.  
+
+For each question, capture and keep: 
+
+The physical plan (.explain()) of your core job 
+A Spark UI screenshot of the slowest stage 
+A timing number for the whole pipeline on your real data 
+This is your baseline. You cannot discard it later — it is the "before" in your eventual before/after report. 
+
+Phase 3 — Diagnose and fix 
+
+For the slowest question/analysis that you implemented, use the forensics playbook from this course to find your pipeline's actual bottleneck — it may or may not be the one you predicted in Phase 1, and both outcomes are fine and worth reporting honestly.  
+
+You must apply at least one real fix from the course: repartitioning, broadcast tuning, salting a skewed key, caching a reused intermediate, adjusting shuffle partition count, or restructuring your storage layout. Re-measure.  
+
+Produce a before/after report with evidence, not a guess — a number showing it's faster, and a plan diff showing why. 
+
+If your Phase 1 prediction turns out wrong, say so and explain what you missed. A wrong prediction that you diagnose correctly is worth more than a right prediction you can't explain. 
+
+Phase 4 — Report  
+
+Data insights and design-defense case report, five parts: 
+
+Data insights: what interesting insights did you gain from your data? For each of your interesting questions, include one short paragraph explaining what you found and show the results leading to your conclusion. Include at least one visualization/graph explaining your find for each question. 
+Architecture summary: a diagram of your pipeline, storage layout, and where the shuffle/stage boundaries fall for your different queries. 
+Decision log: for each major decision (format, partitioning, join strategy, caching, cluster sizing) — one paragraph: what you chose, what the alternative was, and the evidence that justified choosing one over the other. 
+The bottleneck story: your Phase 1 prediction, what actually happened, the diagnosis evidence (screenshots, plan diffs), the fix, and the before/after numbers. 
+The scaling question: if your data grew 10x or 100x, which decision breaks first, and what would you change? Must cite a specific mechanism (small-files pressure, a broadcast exceeding its threshold, a shuffle partition count no longer matching core count, etc) and possible solution.  
+Phase 5 - Presentation and live demo (12 minutes + questions): Prepare and deliver a presentation of your project for your colleagues and instructor. Include the same parts as in the report, plus a live demo of your application: run the pipeline (or a representative slice) live with the Spark UI open, and tell the audience what is happening. Be ready to answer questions about any decisions that you made. 
+
+Submission Checklist 
+
+ Phase 1: one-page proposal (use case, scale, interesting questions, predicted bottleneck, storage design) — approved before proceeding 
+ Phase 1: raw data available and readable in Spark 
+ Phase 2: naive pipeline working end-to-end, with .explain(), UI screenshot, and timing captured – will demonstrate to instructor in person 
+ Phase 3: diagnosis evidence, applied fix, before/after comparison 
+ Phase 4: full case file (architecture summary, decision log, bottleneck story, scaling question) 
+Phase 5: Presentation slides + Live demo setup ready 

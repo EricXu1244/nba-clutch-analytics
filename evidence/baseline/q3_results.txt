@@ -1,0 +1,100 @@
+26/11/30 19:34:10 WARN Utils: Your hostname, AshenOnes-MacBook-Pro.local resolves to a loopback address: 127.0.0.1; using 10.203.190.158 instead (on interface en0)
+26/11/30 19:34:10 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/30 19:34:11 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 0) / 1][Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                          (0 + 8) / 8][Stage 1:====================================>                      (5 + 3) / 8]                                                                                26/11/30 19:34:29 WARN GarbageCollectionMetrics: To enable non-built-in garbage collector(s) List(G1 Concurrent GC), users should configure it(them) to spark.eventLog.gcMetrics.youngGenerationGarbageCollectors or spark.eventLog.gcMetrics.oldGenerationGarbageCollectors
+===== PHYSICAL PLAN =====
+== Physical Plan ==
+AdaptiveSparkPlan (8)
++- Sort (7)
+   +- Exchange (6)
+      +- HashAggregate (5)
+         +- Exchange (4)
+            +- HashAggregate (3)
+               +- Project (2)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [5]: [FG2M#3L, FG3M#5L, PERIOD#11L, STARTSCOREDIFFERENTIAL#13L, STARTTYPE#15]
+Batched: true
+Location: InMemoryFileIndex [file:/Users/ashendone/Desktop/nba-project/data/raw/pbpstats.parquet]
+ReadSchema: struct<FG2M:bigint,FG3M:bigint,PERIOD:bigint,STARTSCOREDIFFERENTIAL:bigint,STARTTYPE:string>
+
+(2) Project
+Output [3]: [STARTTYPE#15, ((FG2M#3L * 2) + (FG3M#5L * 3)) AS points#42L, ((PERIOD#11L >= 4) AND (abs(STARTSCOREDIFFERENTIAL#13L) <= 5)) AS late_and_close#66]
+Input [5]: [FG2M#3L, FG3M#5L, PERIOD#11L, STARTSCOREDIFFERENTIAL#13L, STARTTYPE#15]
+
+(3) HashAggregate
+Input [3]: [STARTTYPE#15, points#42L, late_and_close#66]
+Keys [2]: [STARTTYPE#15, late_and_close#66]
+Functions [2]: [partial_count(1), partial_avg(points#42L)]
+Aggregate Attributes [3]: [count#121L, sum#122, count#123L]
+Results [5]: [STARTTYPE#15, late_and_close#66, count#124L, sum#125, count#126L]
+
+(4) Exchange
+Input [5]: [STARTTYPE#15, late_and_close#66, count#124L, sum#125, count#126L]
+Arguments: hashpartitioning(STARTTYPE#15, late_and_close#66, 200), ENSURE_REQUIREMENTS, [plan_id=17]
+
+(5) HashAggregate
+Input [5]: [STARTTYPE#15, late_and_close#66, count#124L, sum#125, count#126L]
+Keys [2]: [STARTTYPE#15, late_and_close#66]
+Functions [2]: [count(1), avg(points#42L)]
+Aggregate Attributes [2]: [count(1)#113L, avg(points#42L)#115]
+Results [4]: [STARTTYPE#15, late_and_close#66, count(1)#113L AS possessions#114L, round(avg(points#42L)#115, 3) AS points_per_poss#116]
+
+(6) Exchange
+Input [4]: [STARTTYPE#15, late_and_close#66, possessions#114L, points_per_poss#116]
+Arguments: rangepartitioning(STARTTYPE#15 ASC NULLS FIRST, late_and_close#66 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=20]
+
+(7) Sort
+Input [4]: [STARTTYPE#15, late_and_close#66, possessions#114L, points_per_poss#116]
+Arguments: [STARTTYPE#15 ASC NULLS FIRST, late_and_close#66 ASC NULLS FIRST], true, 0
+
+(8) AdaptiveSparkPlan
+Output [4]: [STARTTYPE#15, late_and_close#66, possessions#114L, points_per_poss#116]
+Arguments: isFinalPlan=false
+
+
+===== TOTAL TIME: 7.4 seconds =====
++------------------------+--------------+-----------+---------------+
+|STARTTYPE               |late_and_close|possessions|points_per_poss|
++------------------------+--------------+-----------+---------------+
+|Off Arc 3 Make          |false         |621219     |0.657          |
+|Off Arc 3 Make          |true          |59809      |0.571          |
+|Off Arc 3 Miss          |false         |842796     |0.675          |
+|Off Arc 3 Miss          |true          |84318      |0.593          |
+|Off At Rim Block        |false         |176822     |0.713          |
+|Off At Rim Block        |true          |17553      |0.628          |
+|Off At Rim Make         |false         |1538291    |0.651          |
+|Off At Rim Make         |true          |125398     |0.586          |
+|Off At Rim Miss         |false         |459335     |0.697          |
+|Off At Rim Miss         |true          |43278      |0.585          |
+|Off Block               |false         |117628     |0.714          |
+|Off Block               |true          |13019      |0.623          |
+|Off Corner 3 Make       |false         |238058     |0.651          |
+|Off Corner 3 Make       |true          |20760      |0.582          |
+|Off Corner 3 Miss       |false         |280242     |0.68           |
+|Off Corner 3 Miss       |true          |26858      |0.587          |
+|Off Dead Ball           |false         |1227004    |0.647          |
+|Off Dead Ball           |true          |122113     |0.604          |
+|Off FT Make             |false         |1033380    |0.646          |
+|Off FT Make             |true          |110725     |0.587          |
+|Off FT Miss             |false         |263678     |0.641          |
+|Off FT Miss             |true          |28685      |0.594          |
+|Off Long Mid-Range Make |false         |767356     |0.642          |
+|Off Long Mid-Range Make |true          |61013      |0.606          |
+|Off Long Mid-Range Miss |false         |833631     |0.667          |
+|Off Long Mid-Range Miss |true          |74023      |0.607          |
+|Off Short Mid-Range Make|false         |682694     |0.659          |
+|Off Short Mid-Range Make|true          |56483      |0.612          |
+|Off Short Mid-Range Miss|false         |638118     |0.68           |
+|Off Short Mid-Range Miss|true          |57743      |0.612          |
+|Off Steal               |false         |861619     |0.778          |
+|Off Steal               |true          |76561      |0.691          |
+|Off Timeout             |false         |724528     |0.668          |
+|Off Timeout             |true          |153409     |0.541          |
++------------------------+--------------+-----------+---------------+
+
+Spark UI available at http://10.203.190.158:4040 for 30 seconds.

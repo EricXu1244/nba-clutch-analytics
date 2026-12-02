@@ -1,0 +1,103 @@
+26/11/30 19:33:06 WARN Utils: Your hostname, AshenOnes-MacBook-Pro.local resolves to a loopback address: 127.0.0.1; using 10.203.190.158 instead (on interface en0)
+26/11/30 19:33:06 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/30 19:33:06 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                          (0 + 8) / 8]                                                                                26/11/30 19:33:18 WARN GarbageCollectionMetrics: To enable non-built-in garbage collector(s) List(G1 Concurrent GC), users should configure it(them) to spark.eventLog.gcMetrics.youngGenerationGarbageCollectors or spark.eventLog.gcMetrics.oldGenerationGarbageCollectors
+===== PHYSICAL PLAN =====
+== Physical Plan ==
+AdaptiveSparkPlan (11)
++- Sort (10)
+   +- Exchange (9)
+      +- Project (8)
+         +- Filter (7)
+            +- HashAggregate (6)
+               +- Exchange (5)
+                  +- HashAggregate (4)
+                     +- Project (3)
+                        +- Filter (2)
+                           +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [4]: [PLAYER_NAME#4, PERIOD#7L, MINUTES_REMAINING#8L, SHOT_MADE_FLAG#20L]
+Batched: true
+Location: InMemoryFileIndex [file:/Users/ashendone/Desktop/nba-project/data/raw/shotdetail.parquet]
+PushedFilters: [IsNotNull(PERIOD), IsNotNull(MINUTES_REMAINING), GreaterThanOrEqual(PERIOD,4), LessThan(MINUTES_REMAINING,5)]
+ReadSchema: struct<PLAYER_NAME:string,PERIOD:bigint,MINUTES_REMAINING:bigint,SHOT_MADE_FLAG:bigint>
+
+(2) Filter
+Input [4]: [PLAYER_NAME#4, PERIOD#7L, MINUTES_REMAINING#8L, SHOT_MADE_FLAG#20L]
+Condition : (((isnotnull(PERIOD#7L) AND isnotnull(MINUTES_REMAINING#8L)) AND (PERIOD#7L >= 4)) AND (MINUTES_REMAINING#8L < 5))
+
+(3) Project
+Output [2]: [PLAYER_NAME#4, SHOT_MADE_FLAG#20L]
+Input [4]: [PLAYER_NAME#4, PERIOD#7L, MINUTES_REMAINING#8L, SHOT_MADE_FLAG#20L]
+
+(4) HashAggregate
+Input [2]: [PLAYER_NAME#4, SHOT_MADE_FLAG#20L]
+Keys [1]: [PLAYER_NAME#4]
+Functions [2]: [partial_count(1), partial_sum(SHOT_MADE_FLAG#20L)]
+Aggregate Attributes [2]: [count#91L, sum#92L]
+Results [3]: [PLAYER_NAME#4, count#93L, sum#94L]
+
+(5) Exchange
+Input [3]: [PLAYER_NAME#4, count#93L, sum#94L]
+Arguments: hashpartitioning(PLAYER_NAME#4, 200), ENSURE_REQUIREMENTS, [plan_id=27]
+
+(6) HashAggregate
+Input [3]: [PLAYER_NAME#4, count#93L, sum#94L]
+Keys [1]: [PLAYER_NAME#4]
+Functions [2]: [count(1), sum(SHOT_MADE_FLAG#20L)]
+Aggregate Attributes [2]: [count(1)#79L, sum(SHOT_MADE_FLAG#20L)#81L]
+Results [3]: [PLAYER_NAME#4, count(1)#79L AS shots#80L, sum(SHOT_MADE_FLAG#20L)#81L AS makes#82L]
+
+(7) Filter
+Input [3]: [PLAYER_NAME#4, shots#80L, makes#82L]
+Condition : (shots#80L >= 200)
+
+(8) Project
+Output [4]: [PLAYER_NAME#4, shots#80L, makes#82L, round((cast(makes#82L as double) / cast(shots#80L as double)), 3) AS fg_pct#86]
+Input [3]: [PLAYER_NAME#4, shots#80L, makes#82L]
+
+(9) Exchange
+Input [4]: [PLAYER_NAME#4, shots#80L, makes#82L, fg_pct#86]
+Arguments: rangepartitioning(fg_pct#86 DESC NULLS LAST, 200), ENSURE_REQUIREMENTS, [plan_id=32]
+
+(10) Sort
+Input [4]: [PLAYER_NAME#4, shots#80L, makes#82L, fg_pct#86]
+Arguments: [fg_pct#86 DESC NULLS LAST], true, 0
+
+(11) AdaptiveSparkPlan
+Output [4]: [PLAYER_NAME#4, shots#80L, makes#82L, fg_pct#86]
+Arguments: isFinalPlan=false
+
+
+===== TOTAL TIME: 6.7 seconds =====
++-------------------+-----+-----+------+
+|PLAYER_NAME        |shots|makes|fg_pct|
++-------------------+-----+-----+------+
+|DeAndre Jordan     |442  |310  |0.701 |
+|Rudy Gobert        |658  |440  |0.669 |
+|Hassan Whiteside   |368  |246  |0.668 |
+|Montrezl Harrell   |427  |276  |0.646 |
+|Jarrett Allen      |413  |266  |0.644 |
+|Clint Capela       |494  |316  |0.64  |
+|Deandre Ayton      |451  |288  |0.639 |
+|Jakob Poeltl       |300  |191  |0.637 |
+|Mason Plumlee      |410  |255  |0.622 |
+|Nic Claxton        |200  |124  |0.62  |
+|Tyson Chandler     |492  |303  |0.616 |
+|Dwight Howard      |835  |514  |0.616 |
+|Ryan Hollins       |203  |125  |0.616 |
+|Jalen Duren        |215  |131  |0.609 |
+|Jonas Valanciunas  |560  |335  |0.598 |
+|Willie Cauley-Stein|291  |174  |0.598 |
+|Kenneth Faried     |342  |203  |0.594 |
+|Carl Landry        |378  |224  |0.593 |
+|Thomas Bryant      |297  |176  |0.593 |
+|Larry Nance Jr.    |308  |182  |0.591 |
++-------------------+-----+-----+------+
+only showing top 20 rows
+
+Spark UI available at http://10.203.190.158:4040 for 30 seconds.

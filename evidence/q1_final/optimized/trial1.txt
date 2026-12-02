@@ -1,0 +1,165 @@
+26/12/01 11:59:07 WARN Utils: Your hostname, AshenOnes-MacBook-Pro.local resolves to a loopback address: 127.0.0.1; using 10.203.190.158 instead (on interface en0)
+26/12/01 11:59:07 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/01 11:59:08 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Shuffle partitions: 8
+AQE enabled: true
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                ===== PHYSICAL PLAN =====
+== Physical Plan ==
+AdaptiveSparkPlan (23)
++- Sort (22)
+   +- Exchange (21)
+      +- Project (20)
+         +- HashAggregate (19)
+            +- Exchange (18)
+               +- HashAggregate (17)
+                  +- Project (16)
+                     +- BroadcastHashJoin Inner BuildRight (15)
+                        :- Filter (7)
+                        :  +- HashAggregate (6)
+                        :     +- Exchange (5)
+                        :        +- HashAggregate (4)
+                        :           +- Project (3)
+                        :              +- Filter (2)
+                        :                 +- Scan parquet  (1)
+                        +- BroadcastExchange (14)
+                           +- HashAggregate (13)
+                              +- Exchange (12)
+                                 +- HashAggregate (11)
+                                    +- Project (10)
+                                       +- Filter (9)
+                                          +- Scan parquet  (8)
+
+
+(1) Scan parquet 
+Output [4]: [period#2L, scoreHome#13, scoreAway#14, gameId#22L]
+Batched: true
+Location: InMemoryFileIndex [file:/Users/ashendone/Desktop/nba-project/data/raw/nbastatsv3.parquet]
+PushedFilters: [IsNotNull(scoreHome), IsNotNull(period), LessThanOrEqual(period,3), IsNotNull(gameId)]
+ReadSchema: struct<period:bigint,scoreHome:double,scoreAway:double,gameId:bigint>
+
+(2) Filter
+Input [4]: [period#2L, scoreHome#13, scoreAway#14, gameId#22L]
+Condition : ((((isnotnull(scoreHome#13) AND isnotnull(period#2L)) AND isnotnull(cast(scoreHome#13 as int))) AND (period#2L <= 3)) AND isnotnull(gameId#22L))
+
+(3) Project
+Output [3]: [gameId#22L, cast(scoreHome#13 as int) AS home#52, cast(scoreAway#14 as int) AS away#53]
+Input [4]: [period#2L, scoreHome#13, scoreAway#14, gameId#22L]
+
+(4) HashAggregate
+Input [3]: [gameId#22L, home#52, away#53]
+Keys [1]: [gameId#22L]
+Functions [2]: [partial_max(home#52), partial_max(away#53)]
+Aggregate Attributes [2]: [max#161, max#162]
+Results [3]: [gameId#22L, max#163, max#164]
+
+(5) Exchange
+Input [3]: [gameId#22L, max#163, max#164]
+Arguments: hashpartitioning(gameId#22L, 8), ENSURE_REQUIREMENTS, [plan_id=57]
+
+(6) HashAggregate
+Input [3]: [gameId#22L, max#163, max#164]
+Keys [1]: [gameId#22L]
+Functions [2]: [max(home#52), max(away#53)]
+Aggregate Attributes [2]: [max(home#52)#74, max(away#53)#76]
+Results [3]: [gameId#22L, max(home#52)#74 AS home_q3#75, max(away#53)#76 AS away_q3#77]
+
+(7) Filter
+Input [3]: [gameId#22L, home_q3#75, away_q3#77]
+Condition : ((isnotnull(home_q3#75) AND isnotnull(away_q3#77)) AND (abs((home_q3#75 - away_q3#77)) > 0))
+
+(8) Scan parquet 
+Output [3]: [scoreHome#94, scoreAway#95, gameId#103L]
+Batched: true
+Location: InMemoryFileIndex [file:/Users/ashendone/Desktop/nba-project/data/raw/nbastatsv3.parquet]
+PushedFilters: [IsNotNull(scoreHome), IsNotNull(gameId)]
+ReadSchema: struct<scoreHome:double,scoreAway:double,gameId:bigint>
+
+(9) Filter
+Input [3]: [scoreHome#94, scoreAway#95, gameId#103L]
+Condition : ((isnotnull(scoreHome#94) AND isnotnull(cast(scoreHome#94 as int))) AND isnotnull(gameId#103L))
+
+(10) Project
+Output [3]: [gameId#103L, cast(scoreHome#94 as int) AS home#52, cast(scoreAway#95 as int) AS away#53]
+Input [3]: [scoreHome#94, scoreAway#95, gameId#103L]
+
+(11) HashAggregate
+Input [3]: [gameId#103L, home#52, away#53]
+Keys [1]: [gameId#103L]
+Functions [2]: [partial_max(home#52), partial_max(away#53)]
+Aggregate Attributes [2]: [max#165, max#166]
+Results [3]: [gameId#103L, max#167, max#168]
+
+(12) Exchange
+Input [3]: [gameId#103L, max#167, max#168]
+Arguments: hashpartitioning(gameId#103L, 8), ENSURE_REQUIREMENTS, [plan_id=60]
+
+(13) HashAggregate
+Input [3]: [gameId#103L, max#167, max#168]
+Keys [1]: [gameId#103L]
+Functions [2]: [max(home#52), max(away#53)]
+Aggregate Attributes [2]: [max(home#52)#63, max(away#53)#65]
+Results [3]: [gameId#103L, max(home#52)#63 AS home_final#64, max(away#53)#65 AS away_final#66]
+
+(14) BroadcastExchange
+Input [3]: [gameId#103L, home_final#64, away_final#66]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=63]
+
+(15) BroadcastHashJoin
+Left keys [1]: [gameId#22L]
+Right keys [1]: [gameId#103L]
+Join type: Inner
+Join condition: None
+
+(16) Project
+Output [2]: [(((home_q3#75 < away_q3#77) AND (home_final#64 > away_final#66)) OR ((away_q3#77 < home_q3#75) AND (away_final#66 > home_final#64))) AS comeback#120, least((FLOOR((cast(abs((home_q3#75 - away_q3#77)) as double) / 5.0)) * 5), 20) AS deficit_bucket#128L]
+Input [6]: [gameId#22L, home_q3#75, away_q3#77, gameId#103L, home_final#64, away_final#66]
+
+(17) HashAggregate
+Input [2]: [comeback#120, deficit_bucket#128L]
+Keys [1]: [deficit_bucket#128L]
+Functions [2]: [partial_count(1), partial_sum(cast(comeback#120 as int))]
+Aggregate Attributes [2]: [count#157L, sum#158L]
+Results [3]: [deficit_bucket#128L, count#159L, sum#160L]
+
+(18) Exchange
+Input [3]: [deficit_bucket#128L, count#159L, sum#160L]
+Arguments: hashpartitioning(deficit_bucket#128L, 8), ENSURE_REQUIREMENTS, [plan_id=68]
+
+(19) HashAggregate
+Input [3]: [deficit_bucket#128L, count#159L, sum#160L]
+Keys [1]: [deficit_bucket#128L]
+Functions [2]: [count(1), sum(cast(comeback#120 as int))]
+Aggregate Attributes [2]: [count(1)#145L, sum(cast(comeback#120 as int))#147L]
+Results [3]: [deficit_bucket#128L, count(1)#145L AS games#146L, sum(cast(comeback#120 as int))#147L AS comebacks#148L]
+
+(20) Project
+Output [4]: [deficit_bucket#128L, games#146L, comebacks#148L, round((cast(comebacks#148L as double) / cast(games#146L as double)), 3) AS comeback_rate#152]
+Input [3]: [deficit_bucket#128L, games#146L, comebacks#148L]
+
+(21) Exchange
+Input [4]: [deficit_bucket#128L, games#146L, comebacks#148L, comeback_rate#152]
+Arguments: rangepartitioning(deficit_bucket#128L ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=72]
+
+(22) Sort
+Input [4]: [deficit_bucket#128L, games#146L, comebacks#148L, comeback_rate#152]
+Arguments: [deficit_bucket#128L ASC NULLS FIRST], true, 0
+
+(23) AdaptiveSparkPlan
+Output [4]: [deficit_bucket#128L, games#146L, comebacks#148L, comeback_rate#152]
+Arguments: isFinalPlan=false
+
+
+[Stage 1:>                  (0 + 8) / 8][Stage 2:>                  (0 + 0) / 8][Stage 1:================>  (7 + 1) / 8][Stage 2:>                  (0 + 7) / 8][Stage 2:>                                                          (0 + 8) / 8][Stage 2:=======>                                                   (1 + 7) / 8][Stage 2:===================================================>       (7 + 1) / 8]                                                                                ===== TOTAL TIME: 7.4 seconds =====
++--------------+-----+---------+-------------+
+|deficit_bucket|games|comebacks|comeback_rate|
++--------------+-----+---------+-------------+
+|             0| 9460|     3625|        0.383|
+|             5|10103|     2154|        0.213|
+|            10| 7269|      594|        0.082|
+|            15| 4756|      121|        0.025|
+|            20| 5117|       17|        0.003|
++--------------+-----+---------+-------------+
+
+Spark UI available at http://10.203.190.158:4040 for 5 seconds.
